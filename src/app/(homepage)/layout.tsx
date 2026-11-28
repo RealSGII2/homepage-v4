@@ -5,6 +5,7 @@ import "../../components/library.scss";
 import styles from "@/app/(homepage)/page.module.scss";
 import Image from "next/image";
 import TabLink, { ClickMe, Header, InteractableAvatar } from "@/app/(homepage)/client";
+import { Suspense } from "react";
 
 const geistSans = Geist({
     variable: "--font-sans",
@@ -205,7 +206,7 @@ export default async function RootLayout({
                             />
                         </svg>
                         &copy; {new Date().getFullYear()} <span className={styles.bullet}>&bull;</span> Built with my
-                        own keyboard. <ClickMe />
+                        own keyboard. <Suspense fallback={'Click me?'}><ClickMe /></Suspense>
                     </p>
                 </div>
             </body>
