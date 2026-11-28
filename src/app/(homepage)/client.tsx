@@ -12,6 +12,7 @@ const paths = {
     "/": "About me",
     "/share": "Add me",
     "/games": "Games",
+    "/truck": "The Countdown"
 };
 
 function random(from: number, to: number) {
