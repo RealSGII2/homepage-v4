@@ -39,8 +39,8 @@ function HiddenIcon({ sub }: { sub?: boolean; }) {
     </svg>;
 }
 
-export default function RootLayout({
-    children,
+export default async function RootLayout({
+    children
 }: Readonly<{
     children: React.ReactNode;
 }>) {

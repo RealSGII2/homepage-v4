@@ -3,7 +3,7 @@
 import styles from "@/app/(homepage)/page.module.scss";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import Image from "next/image";
 
 const paths = {
@@ -12,7 +12,7 @@ const paths = {
     "/": "About me",
     "/share": "Add me",
     "/games": "Games",
-    "/truck": "The Countdown"
+    "/truck": "The Countdown",
 };
 
 function random(from: number, to: number) {
@@ -24,6 +24,8 @@ function randomItem<T>(array: T[]): T {
 }
 
 export function ClickMe() {
+    const easterEgg = !!useSearchParams().get("easter-egg");
+
     const ref = useRef<HTMLButtonElement>(null);
     const audioRef = useRef<HTMLAudioElement>(null);
     const [isActive, setActive] = useState(false);
@@ -34,6 +36,7 @@ export function ClickMe() {
     const [lastClickTime, setLastClickTime] = useState(() => Date.now());
     const [startTime, setStartTime] = useState(0);
     const [isTap, setIsTap] = useState(false);
+    const [shouldGlow, setShouldGlow] = useState(easterEgg);
 
     useEffect(() => {
         const onListener = () => {
@@ -250,6 +253,7 @@ export function ClickMe() {
                 "01101100 01101111 01100011 01100001 01110100 01101001 01101111 01101110 00101110 01101000 01110010 01100101 01100110 00100000 00111101 00100000 00110000 01100010 00110000 00110000 00110000 00110000 00110001 00110000 00110001 00110001 00110001 00110000 00110001 00110000 00110001 00110001 00110001 00110000";
 
         window.localStorage.setItem("gameLossCount", "0");
+        localStorage.setItem("CMViewCount", "-1");
 
         reset();
         document.body.classList.add("gameCompleted");
@@ -284,7 +288,7 @@ export function ClickMe() {
             <button
                 onClick={() => (isActive ? requestAnimationFrame(onClick) : 0)}
                 tabIndex={-1}
-                className={`${styles.clickMe} ${isActive ? styles.active : ""}`.trim()}
+                className={`${styles.clickMe} ${isActive ? styles.active : ""} ${shouldGlow ? styles.glowing : ""}`.trim()}
                 ref={ref}
             >
                 Click me{isActive ? "!" : "?"}
@@ -352,7 +356,7 @@ export function Header() {
 }
 
 export function InteractableAvatar() {
-    const soundRef = useRef<HTMLAudioElement>(null)
+    const soundRef = useRef<HTMLAudioElement>(null);
 
     const onClick = useCallback(() => {
         if (!soundRef.current) return;

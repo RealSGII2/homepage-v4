@@ -822,6 +822,19 @@ body.mobileMenuOpen .mainContent {
 
     cursor: pointer;
 
+    &.glowing {
+        border-radius: 1px;
+        outline-offset: 20px;
+        outline: solid 2000px rgba(0, 0, 0, 0.0);
+        position: relative;
+        z-index: 9999;
+        text-shadow: 0 2px 15px #ffe199aa;
+        color: white;
+
+        animation: clickMeGlow 2500ms linear infinite;
+        //animation: clickMeGlow 2500ms linear infinite, clickMeSubtle 5s 1s linear forwards;
+    }
+
     &.active {
         position: fixed;
         top: var(--y);
@@ -842,6 +855,26 @@ body.mobileMenuOpen .mainContent {
         transition-property: top, left, --x, --y;
 
         font-size: 1.5vmin;
+    }
+}
+
+@keyframes clickMeGlow {
+    from, to {
+        text-shadow: 0 2px 15px #ffe199aa, 0 0 0 #ffe19900, 0 0 0 #ffe19900;
+    }
+
+    50% {
+        text-shadow: 0 0 35px #ffe199, 0 2px 25px #ffe199, 0 5px 15px #ffe199;
+    }
+}
+
+@keyframes clickMeSubtle {
+    from {
+        outline: solid 2000px rgba(#171a1e, 0.0);
+    }
+
+    to {
+        outline: solid 2000px rgba(#171a1e, 0.75);
     }
 }
 
