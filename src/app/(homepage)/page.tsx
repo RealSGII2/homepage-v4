@@ -141,7 +141,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
                 </div>
                 {/*<details className={styles.interestExpand}>*/}
                 {/*    <summary>*/}
-                {/*        <span className={styles.closed}>More interests</span>*/}
+                {/*        <span className={styles.closed}>more interests</span>*/}
                 {/*        <span className={styles.opened}>Collapse</span>*/}
                 {/*    </summary>*/}
                 {/*    <div className={styles.itemGrid}>*/}

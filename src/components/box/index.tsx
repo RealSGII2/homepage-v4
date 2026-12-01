@@ -1,6 +1,6 @@
 import styles from "./style.module.scss";
 import cx from "@/utils/cx";
-import type { CSSProperties, DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, CSSProperties, DetailedHTMLProps, HTMLAttributes, ReactNode } from "react";
 
 export type BoxProps = {
     variant?: "default" | "preview" | "actionRow" | "outlined";
@@ -15,6 +15,13 @@ export type ButtonBoxProps = {
     padding?: number;
     margin?: number;
 } & DetailedHTMLProps<HTMLAttributes<HTMLButtonElement>, HTMLButtonElement>;
+
+export type ABoxProps = {
+    variant?: "default" | "blue";
+    noStack?: boolean;
+    padding?: number;
+    margin?: number;
+} & DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>;
 
 export default function Box({
     variant = "default",
@@ -43,6 +50,23 @@ export function ButtonBox({
 }: ButtonBoxProps) {
     return (
         <button
+            className={cx(styles, "box", 'button', 'variant.button.' + variant, !noStack && "canStack")}
+            {...rest}
+            style={{ ...style, padding: padding ?? style?.padding, marginBottom: margin ?? style?.marginBottom }}
+        />
+    );
+}
+
+export function ABox({
+    variant = "default",
+    noStack = false,
+    padding = 16,
+    margin = 16,
+    style,
+    ...rest
+}: ABoxProps) {
+    return (
+        <a
             className={cx(styles, "box", 'button', 'variant.button.' + variant, !noStack && "canStack")}
             {...rest}
             style={{ ...style, padding: padding ?? style?.padding, marginBottom: margin ?? style?.marginBottom }}
